@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import Header from '@/components/header';
 import StatsCards from '@/components/stats-cards';
 import ParticleBackground from '@/components/ui/particle-background';
-import FlightMap from '@/components/map/flight-map';
+import FlightMap from '@/components/maplibre/flight-map';
 import { useFlightStore, Flight } from '@/lib/store/flight-store';
 import { Card, CardContent } from '@/components/ui/card';
 import { AlertCircle, RefreshCw, Info, Plane, Navigation, BarChart3, Wind, Timer, MapPin } from 'lucide-react';
