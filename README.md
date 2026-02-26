@@ -116,16 +116,24 @@ The `/api/flights` endpoint proxies requests to OpenSky and transforms the data 
 
 ## License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
 
-## Acknowledgments
+## Support This Project
 
-- [OpenSky Network](https://opensky-network.org/) - Real-time air traffic data
-- [OpenStreetMap](https://www.openstreetmap.org/) - Map tiles
-- [Leaflet](https://leafletjs.com/) - Interactive mapping library
-- [shadcn/ui](https://ui.shadcn.com/) - UI components
-- [Next.js](https://nextjs.org/) - React framework
+If you find this project useful and want to support its development, you can buy me a coffee!
 
-## Disclaimer
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy_Me_a_Coffee-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/hengly)
 
-This application is for demonstration purposes only. Flight data is provided by the OpenSky Network community and may not be accurate or complete. Do not use this data for navigation or safety purposes.
+## Open Source Disclaimer
+
+This is an open-source project released under the MIT License. Anyone is free to use, modify, and distribute this software for any purpose, including commercial use.
+
+While we strive to provide accurate and up-to-date flight data, this application is intended for educational and demonstrative purposes only. The flight information is provided by the OpenSky Network community and may include inaccuracies, delays, or incomplete data.
+
+**Important Limitations:**
+- Flight data is not guaranteed to be real-time or accurate
+- Do not use this data for navigation, flight planning, or safety-critical decisions
+- The maintainers make no warranties about data reliability
+- API rate limits may affect data availability
+
+Contributions are welcome! See the Contributing section above for details.
