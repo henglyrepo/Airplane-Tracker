@@ -6,6 +6,7 @@ import Header from '@/components/header';
 import StatsCards from '@/components/stats-cards';
 import ParticleBackground from '@/components/ui/particle-background';
 import FlightMap from '@/components/maplibre/flight-map';
+import AdUnit from '@/components/ads/AdUnit';
 import { useFlightStore, Flight } from '@/lib/store/flight-store';
 import { Card, CardContent } from '@/components/ui/card';
 import { AlertCircle, RefreshCw, Info, Plane, Navigation, BarChart3, Wind, Timer, MapPin } from 'lucide-react';
@@ -297,6 +298,12 @@ export default function Home() {
           </Card>
         </motion.div>
       </main>
+
+      <div className="container mx-auto px-4 py-6">
+        <div className="flex justify-center">
+          <AdUnit slot="1234567890" format="horizontal" className="w-full max-w-[728px]" />
+        </div>
+      </div>
 
       <footer className="relative z-10 border-t border-cyan-500/20 py-4 glass">
         <div className="container mx-auto px-4 text-center text-sm text-muted-foreground">

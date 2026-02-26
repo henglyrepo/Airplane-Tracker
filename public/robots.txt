@@ -1,0 +1,13 @@
+# Robots.txt for Airplane Tracker
+
+User-agent: *
+Allow: /
+
+# Disallow API routes that shouldn't be indexed
+Disallow: /api/
+
+# Sitemap location
+Sitemap: https://airplane-tracker.vercel.app/sitemap.xml
+
+# Crawl-delay (optional, for polite crawling)
+Crawl-delay: 1
