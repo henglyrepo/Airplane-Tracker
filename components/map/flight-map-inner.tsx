@@ -3,15 +3,17 @@
 import { useEffect, useRef, useState, useMemo, useCallback } from 'react';
 import { MapContainer, TileLayer, Marker, Polyline, useMap, useMapEvents } from 'react-leaflet';
 import { Icon, DivIcon, LatLngBounds } from 'leaflet';
-import 'leaflet/dist/leaflet.css';
 import { Flight, useFlightStore } from '@/lib/store/flight-store';
 
-delete (Icon.Default.prototype as unknown as { _getIconUrl?: unknown })._getIconUrl;
-Icon.Default.mergeOptions({
-  iconRetinaUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-icon-2x.png',
-  iconUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-icon.png',
-  shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-shadow.png',
-});
+function initLeaflet() {
+  if (typeof window === 'undefined') return;
+  delete (Icon.Default.prototype as unknown as { _getIconUrl?: unknown })._getIconUrl;
+  Icon.Default.mergeOptions({
+    iconRetinaUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-icon-2x.png',
+    iconUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-icon.png',
+    shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-shadow.png',
+  });
+}
 
 interface FlightMapInnerProps {
   flights: Flight[];
@@ -214,6 +216,14 @@ export default function FlightMapInner({
   const [viewportBounds, setViewportBounds] = useState<LatLngBounds | null>(null);
   const [showAllTrails, setShowAllTrails] = useState(true);
   const debounceRef = useRef<NodeJS.Timeout | null>(null);
+  const initializedRef = useRef(false);
+
+  useEffect(() => {
+    if (!initializedRef.current) {
+      initializedRef.current = true;
+      initLeaflet();
+    }
+  }, []);
 
   const validFlights = useMemo(() => 
     flights.filter(f => f.latitude !== null && f.longitude !== null),
