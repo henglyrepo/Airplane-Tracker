@@ -1,7 +1,8 @@
 'use client';
 
+import { motion } from 'framer-motion';
 import { Flight } from '@/lib/store/flight-store';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import StatCard from '@/components/ui/stat-card';
 import { Plane, Globe, BarChart3, Zap } from 'lucide-react';
 
 interface StatsCardsProps {
@@ -20,56 +21,52 @@ export default function StatsCards({ flights }: StatsCardsProps) {
     ? flightsWithSpeed.reduce((sum, f) => sum + (f.velocity || 0), 0) / flightsWithSpeed.length
     : 0;
 
+  const stats = [
+    {
+      title: 'Total Flights',
+      value: flights.length,
+      icon: Plane,
+      color: 'cyan' as const,
+    },
+    {
+      title: 'Flights in Air',
+      value: flightsInAir.length,
+      icon: Globe,
+      color: 'green' as const,
+    },
+    {
+      title: 'Avg Altitude',
+      value: Math.round(avgAltitude),
+      icon: BarChart3,
+      suffix: ' m',
+      color: 'purple' as const,
+    },
+    {
+      title: 'Avg Speed',
+      value: Math.round(avgSpeed * 3.6),
+      icon: Zap,
+      suffix: ' km/h',
+      color: 'pink' as const,
+    },
+  ];
+
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-      <Card>
-        <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-          <CardTitle className="text-sm font-medium">Total Flights</CardTitle>
-          <Plane className="h-4 w-4 text-muted-foreground" />
-        </CardHeader>
-        <CardContent>
-          <div className="text-2xl font-bold">{flights.length}</div>
-          <p className="text-xs text-muted-foreground">
-            Tracked in real-time
-          </p>
-        </CardContent>
-      </Card>
-      <Card>
-        <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-          <CardTitle className="text-sm font-medium">Flights in Air</CardTitle>
-          <Globe className="h-4 w-4 text-muted-foreground" />
-        </CardHeader>
-        <CardContent>
-          <div className="text-2xl font-bold">{flightsInAir.length}</div>
-          <p className="text-xs text-muted-foreground">
-            {flights.length > 0 ? `${Math.round((flightsInAir.length / flights.length) * 100)}% of total` : 'No data'}
-          </p>
-        </CardContent>
-      </Card>
-      <Card>
-        <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-          <CardTitle className="text-sm font-medium">Avg Altitude</CardTitle>
-          <BarChart3 className="h-4 w-4 text-muted-foreground" />
-        </CardHeader>
-        <CardContent>
-          <div className="text-2xl font-bold">{Math.round(avgAltitude)} m</div>
-          <p className="text-xs text-muted-foreground">
-            Across {flightsWithAltitude.length} flights
-          </p>
-        </CardContent>
-      </Card>
-      <Card>
-        <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-          <CardTitle className="text-sm font-medium">Avg Speed</CardTitle>
-          <Zap className="h-4 w-4 text-muted-foreground" />
-        </CardHeader>
-        <CardContent>
-          <div className="text-2xl font-bold">{Math.round(avgSpeed * 3.6)} km/h</div>
-          <p className="text-xs text-muted-foreground">
-            Ground speed average
-          </p>
-        </CardContent>
-      </Card>
-    </div>
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.5, delay: 0.2 }}
+      className="grid grid-cols-2 md:grid-cols-4 gap-4"
+    >
+      {stats.map((stat, index) => (
+        <motion.div
+          key={stat.title}
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.1 * index }}
+        >
+          <StatCard {...stat} />
+        </motion.div>
+      ))}
+    </motion.div>
   );
 }
